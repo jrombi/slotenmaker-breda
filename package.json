@@ -1,0 +1,11 @@
+{
+  "name": "slotenmaker-breda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statische website Slotenmaker Breda e.o. (Woonst Sloten Service)",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node -e \"const h=require('http'),f=require('fs'),p=require('path');const r='dist';h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);let fp=p.join(r,u);try{if(f.statSync(fp).isDirectory())fp=p.join(fp,'index.html')}catch(e){}f.readFile(fp,(e,d)=>{if(e){s.writeCode=404;s.writeHead(404);return s.end('404')}const t={'.html':'text/html','.css':'text/css','.js':'text/javascript','.xml':'application/xml','.txt':'text/plain','.svg':'image/svg+xml'}[p.extname(fp)]||'text/plain';s.writeHead(200,{'Content-Type':t});s.end(d)})}).listen(4321,()=>console.log('http://localhost:4321'))\""
+  }
+}
