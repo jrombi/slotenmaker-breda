@@ -274,7 +274,7 @@ ${bc}
 /* ================================================================== */
 function buildFaq() {
   const { html: bc, ld: bcLd } = breadcrumb([{ label: 'Home', path: '' }, { label: 'Veelgestelde vragen' }]);
-  const { html: faqHtml, ld: faqLd } = faqSection(faq);
+  const { html: faqHtml, ld: faqLd } = faqSection(faq, 'Alle vragen op een rij');
   const body = `
 ${bc}
 <section class="page-hero slim"><div class="wrap">

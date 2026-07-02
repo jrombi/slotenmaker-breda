@@ -17,16 +17,16 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.65;background:var(--white);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--slab);line-height:1.15;color:var(--navy);margin:0 0 .5em}
-h1{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;letter-spacing:-.5px}
+body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.65;background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--slab);line-height:1.15;color:var(--navy);margin:0 0 .5em;overflow-wrap:break-word}
+h1{font-size:clamp(1.7rem,5.5vw,3rem);font-weight:800;letter-spacing:-.5px}
 h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:700}
 h3{font-size:1.2rem;font-weight:700}
 p{margin:0 0 1rem}
 a{color:var(--azure);text-decoration:none}
 a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
-ul{margin:0;padding:0;list-style:none}
+ul,ol{margin:0;padding:0;list-style:none}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 .wrap.narrow{max-width:820px}
 .ico{width:1.2em;height:1.2em;flex:none;vertical-align:-.15em}
@@ -57,7 +57,13 @@ ul{margin:0;padding:0;list-style:none}
 .topbar-sep{flex:1}
 .topbar-phone{color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:.4em}
 .topbar-phone .ico{color:var(--orange)}
-@media(max-width:640px){.topbar-sep{display:none}.topbar-item:nth-child(3){display:none}}
+@media(max-width:720px){.topbar-item:first-child{display:none}} /* lange regiotekst weg */
+@media(max-width:640px){
+  .topbar-in{justify-content:center;gap:1rem;min-height:38px}
+  .topbar-sep{display:none}
+  .topbar-item{display:none}          /* regio + tijden verbergen op mobiel */
+  .topbar-phone{margin:0 auto}
+}
 
 /* ---------- header ---------- */
 .site-header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:var(--shadow-sm)}
@@ -302,4 +308,22 @@ ul{margin:0;padding:0;list-style:none}
   .mobile-callbar{display:flex}
   body{padding-bottom:60px}
 }
-@media(max-width:820px){.hero-in{grid-template-columns:1fr}.hero-card{order:-1}}
+/* ---------- mobiel: hero & algemene verfijning ---------- */
+@media(max-width:820px){
+  .hero-in{grid-template-columns:1fr;gap:1.5rem}
+  .hero-lead{font-size:1.06rem;margin-bottom:1.3rem}
+}
+@media(max-width:560px){
+  .hero-in{padding:2rem 0 2.2rem}
+  .page-hero{padding:1.8rem 0 2rem}
+  .section{padding:2.4rem 0}
+  .section-head{margin-bottom:1.6rem}
+  /* CTA-knoppen netjes gestapeld en over de volle breedte */
+  .hero-btns,.cta-band-btns{flex-direction:column;align-items:stretch}
+  .hero-btns .btn,.cta-band-btns .btn{width:100%;justify-content:center;padding:.95em 1em}
+  .hero-points{gap:.55rem}
+  .hero-points li{width:100%}
+  .hero-card{padding:1.3rem}
+  .cta-band-in{text-align:center;justify-content:center}
+  .cta-band-in>div:first-child{width:100%}
+}
