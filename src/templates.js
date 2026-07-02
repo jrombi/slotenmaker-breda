@@ -122,8 +122,7 @@ function footer() {
     <p>&copy; <span id="jaar">2026</span> ${esc(site.legalName)} — ${esc(site.name)}. Alle rechten voorbehouden.</p>
     <p>${esc(site.legalName)} · ${esc(site.address)}, ${esc(site.postcode)} ${esc(site.city)} · KvK ${esc(site.kvk)} · BTW ${esc(site.btw)}</p>
   </div>
-</footer>
-<a class="mobile-callbar" href="tel:${site.phoneTel}">${icon('phone')} Bel nu: ${esc(site.phoneDisplay)}</a>`;
+</footer>`;
 }
 
 /* ---------- JSON-LD ---------- */
