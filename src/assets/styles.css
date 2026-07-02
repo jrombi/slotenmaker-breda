@@ -138,7 +138,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- USP strip ---------- */
 .usps{background:var(--soft);border-block:1px solid var(--line)}
-.usp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;padding:2.2rem 0}
+.usp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;padding-block:2.2rem}
 .usp{display:flex;gap:.9rem;align-items:flex-start}
 .usp-ico{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:12px;
   background:linear-gradient(135deg,var(--azure),var(--navy));color:#fff}
